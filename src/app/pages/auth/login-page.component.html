@@ -1,0 +1,28 @@
+<div class="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <button type="button" class="close" routerLink="/home" aria-label="Закрыть">×</button>
+    <h1 id="login-title">Вход в FitLab</h1>
+    <p class="sub">
+      Нет аккаунта?
+      <a routerLink="/registration">Зарегистрироваться</a>
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Email
+        <input type="email" formControlName="email" autocomplete="email" />
+        <span class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid"
+          >Укажите корректный email</span
+        >
+      </label>
+      <label>
+        Пароль
+        <input type="password" formControlName="password" autocomplete="current-password" />
+        <span class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid"
+          >Введите пароль</span
+        >
+      </label>
+      <button type="submit" class="btn btn--primary full">Войти</button>
+    </form>
+  </div>
+</div>

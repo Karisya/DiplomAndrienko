@@ -1,0 +1,107 @@
+<section class="hero">
+  <div class="hero__grid container">
+    <div class="hero__visual">
+      <img
+        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1200&q=80"
+        alt="Групповое занятие по йоге в студии FitLab"
+      />
+      <p class="hero__caption">
+        С нами каждая тренировка может стать для вас новым открытием
+      </p>
+    </div>
+    <div class="hero__stats">
+      <article class="stat-card" *ngFor="let s of stats">
+        <p class="stat-card__value">{{ s.value }}</p>
+        <p class="stat-card__label">{{ s.label }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Наши программы</h2>
+    <div class="programs">
+      <article class="program-card" *ngFor="let p of programs">
+        <img [src]="p.image" [alt]="'Занятие ' + p.title + ' в FitLab'" />
+        <h3>{{ p.title }}</h3>
+      </article>
+    </div>
+    <div class="text-center mt-2">
+      <a routerLink="/fitness-services" class="btn btn--ghost">Все программы</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--split">
+  <div class="container split">
+    <div class="split__text">
+      <p>
+        FitLab — это современное пространство для тренировок, где комфорт сочетается с
+        профессиональным подходом. Мы предлагаем групповые и персональные форматы, удобное
+        расписание и команду сертифицированных инструкторов.
+      </p>
+    </div>
+    <div class="split__media">
+      <img
+        src="https://images.unsplash.com/photo-1599901860904-2e16aa2087cc?w=900&q=80"
+        alt="Зона хранения ковриков и оборудования в зале"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Инструкторы</h2>
+    <p class="lead">
+      Наши тренеры помогут подобрать нагрузку и следить за техникой на каждом занятии.
+    </p>
+    <div class="instructors">
+      <article class="instructor-card" *ngFor="let t of instructors">
+        <img [src]="t.image" [alt]="'Портрет тренера ' + t.name" />
+        <div class="instructor-card__overlay">
+          <h3>{{ t.name }}</h3>
+          <div class="tags">
+            <span class="tag" *ngFor="let tag of t.tags">{{ tag }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="text-center mt-2">
+      <a routerLink="/trainers" class="btn btn--ghost">Все инструкторы</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--split section--split-reverse">
+  <div class="container split">
+    <div class="split__media">
+      <img
+        src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=80"
+        alt="Занятие в светлом зале FitLab"
+      />
+    </div>
+    <div class="split__text">
+      <p>
+        Просторные залы, продуманная вентиляция и зоны для разминки и растяжки создают
+        атмосферу, в которую хочется возвращаться. Запишитесь на пробное занятие и оцените
+        сервис лично.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section location">
+  <div class="container">
+    <h2 class="section-title">Местоположение</h2>
+    <div class="map" aria-label="Карта: FitLab, Минск">
+      <iframe
+        title="Карта — FitLab Минск"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=27.54%2C53.89%2C27.58%2C53.92&amp;layer=mapnik&amp;marker=53.9045%2C27.5615"
+      ></iframe>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<div class="page-head container">
+  <p class="breadcrumbs">Главная / Фитнес-услуги</p>
+  <h1>Фитнес-услуги</h1>
+  <p class="intro">
+    В FitLab собраны групповые направления разной интенсивности: от динамичного HIIT до
+    спокойной йоги. Каждая программа имеет описание, рекомендуемый уровень подготовки и
+    понятную структуру занятия.
+  </p>
+</div>
+
+<section class="container section">
+  <nav class="filters" aria-label="Категории услуг">
+    <ul>
+      <li *ngFor="let f of filters">
+        <button
+          type="button"
+          [ngClass]="{ 'is-active': active === f.id }"
+          (click)="setFilter(f.id)"
+        >
+          {{ f.label }}
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="grid">
+    <article class="card" *ngFor="let s of visible()">
+      <img [src]="s.image" [alt]="'Занятие ' + s.title + ' в FitLab'" />
+      <div class="card__body">
+        <h2>{{ s.title }}</h2>
+        <p>{{ s.description }}</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="text-center mt-2">
+    <a routerLink="/schedule" class="btn btn--ghost">Посмотреть расписание</a>
+  </div>
+</section>

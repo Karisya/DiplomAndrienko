@@ -1,0 +1,72 @@
+<div class="page-head container">
+  <p class="breadcrumbs">Главная / Контакты</p>
+  <h1>Контакты</h1>
+  <p class="intro">
+    Свяжитесь с администратором FitLab по телефону или электронной почте, либо
+    воспользуйтесь формой обратной связи.
+  </p>
+</div>
+
+<section class="container grid">
+  <div class="info">
+    <section>
+      <h2>Как нас найти</h2>
+      <address>
+        <p><strong>Адрес:</strong> г. Минск, пр. Независимости, 95</p>
+        <p>
+          <strong>Телефон:</strong>
+          <a href="tel:+375291234567">+375 (29) 123-45-67</a>
+        </p>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:hello@fitlab.by">hello&#64;fitlab.by</a>
+        </p>
+        <p><strong>Часы работы:</strong> ежедневно 07:00 — 23:00</p>
+      </address>
+    </section>
+
+    <div class="map" aria-label="Карта FitLab">
+      <iframe
+        title="Карта — FitLab Минск"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=27.54%2C53.89%2C27.58%2C53.92&amp;layer=mapnik&amp;marker=53.9045%2C27.5615"
+      ></iframe>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>Форма обратной связи</h2>
+    <p *ngIf="success" class="alert">Спасибо! Сообщение отправлено (демо).</p>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <label>
+        Имя
+        <input type="text" formControlName="name" autocomplete="name" />
+        <span class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid"
+          >Укажите имя</span
+        >
+      </label>
+      <label>
+        Email
+        <input type="email" formControlName="email" autocomplete="email" />
+        <span class="error" *ngIf="form.controls.email.touched && form.controls.email.invalid"
+          >Некорректный email</span
+        >
+      </label>
+      <label>
+        Тема
+        <input type="text" formControlName="subject" />
+      </label>
+      <label>
+        Сообщение
+        <textarea rows="4" formControlName="message"></textarea>
+        <span
+          class="error"
+          *ngIf="form.controls.message.touched && form.controls.message.invalid"
+          >Введите текст сообщения</span
+        >
+      </label>
+      <button type="submit" class="btn btn--primary">Отправить</button>
+    </form>
+  </section>
+</section>

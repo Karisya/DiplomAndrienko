@@ -1,0 +1,52 @@
+<div class="backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reg-title">
+    <button type="button" class="close" routerLink="/home" aria-label="Закрыть">×</button>
+    <h1 id="reg-title">Стань частью FitLab!</h1>
+    <p class="sub">
+      Уже есть аккаунт?
+      <a routerLink="/login">Войти</a>
+    </p>
+
+    <div class="roles">
+      <button
+        type="button"
+        class="role"
+        [ngClass]="{ role_active: isClient }"
+        (click)="selectClient()"
+      >
+        Я клиент
+      </button>
+      <button
+        type="button"
+        class="role"
+        [ngClass]="{ role_active: isTrainer }"
+        (click)="selectTrainer()"
+      >
+        Я тренер
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Имя*
+        <input type="text" formControlName="name" placeholder="Введите Ваше имя" />
+        <span class="error" *ngIf="form.controls.name.touched && form.controls.name.invalid"
+          >Поле обязательно</span
+        >
+      </label>
+      <label>
+        Телефон*
+        <input type="tel" formControlName="phone" placeholder="+375" />
+        <span class="error" *ngIf="form.controls.phone.touched && form.controls.phone.invalid"
+          >Поле обязательно</span
+        >
+      </label>
+      <button type="submit" class="btn btn--primary full">Зарегистрироваться</button>
+    </form>
+
+    <p class="legal">
+      Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с
+      политикой конфиденциальности.
+    </p>
+  </div>
+</div>

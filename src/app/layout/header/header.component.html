@@ -1,0 +1,51 @@
+<header class="header">
+  <div class="header__inner container">
+    <a routerLink="/home" class="logo" aria-label="FitLab на главную">
+      <span class="logo__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 10h2v4H4V10zm14 0h2v4h-2V10zM7 8h10v8H7V8z"
+            fill="currentColor"
+          />
+          <path d="M2 12h2M20 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="logo__text">FitLab</span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <ul class="nav__list">
+        <li>
+          <a
+            routerLink="/fitness-services"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >Фитнес-услуги</a
+          >
+        </li>
+        <li>
+          <a routerLink="/trainers" routerLinkActive="is-active">Инструкторы</a>
+        </li>
+        <li>
+          <a routerLink="/contacts" routerLinkActive="is-active">Контакты</a>
+        </li>
+        <li>
+          <a routerLink="/schedule" routerLinkActive="is-active">Расписание</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <ng-container *ngIf="userStore.isAuth(); else guestHeader">
+        <a routerLink="/cabinet" class="avatar" aria-label="Личный кабинет">
+          <span class="avatar__ring"></span>
+        </a>
+        <button type="button" class="btn btn--link" (click)="logout()">Выйти</button>
+      </ng-container>
+      <ng-template #guestHeader>
+        <a routerLink="/login" class="link-login">Войти</a>
+        <a routerLink="/registration" class="btn btn--primary btn--sm">Присоединиться</a>
+      </ng-template>
+    </div>
+  </div>
+</header>

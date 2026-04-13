@@ -1,0 +1,118 @@
+<section class="cabinet container">
+  <div class="layout">
+    <aside class="sidebar">
+      <img
+        class="avatar"
+        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80"
+        alt="Фото клиента в личном кабинете"
+      />
+      <div class="membership" [ngClass]="{ 'is-active': membershipActive, 'is-inactive': !membershipActive }">
+        <div class="membership__head">
+          <h2>Безлимит 3 месяца</h2>
+          <span
+            class="badge"
+            [ngClass]="{ 'badge--ok': membershipActive, 'badge--bad': !membershipActive }"
+            >{{ membershipActive ? 'Активный' : 'Истёк' }}</span
+          >
+        </div>
+        <ul>
+          <li>Посещений: 15</li>
+          <li>Срок: до 24/05/2024</li>
+          <li>Стоимость: 230 BYN</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main">
+      <h1 class="name">{{ userStore.displayName() }}</h1>
+
+      <section class="banner" *ngIf="upcoming as u">
+        <div>
+          <p class="banner__title">{{ u.title }} ({{ u.when }})</p>
+          <p class="banner__sub">{{ u.trainer }}</p>
+        </div>
+        <div class="banner__meta">
+          <span>{{ u.countdown }}</span>
+          <button type="button" class="btn btn--link">Отменить запись</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel__head">
+          <h2>Личная информация</h2>
+          <button type="button" class="icon-btn" (click)="toggleEdit()" aria-label="Редактировать">
+            ✎
+          </button>
+        </header>
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+          <div class="cols" *ngIf="!editing; else editTpl">
+            <div>
+              <p class="label">Дата рождения</p>
+              <p>{{ profileForm.value.birthDate }}</p>
+            </div>
+            <div>
+              <p class="label">Номер телефона</p>
+              <p>{{ profileForm.value.phone }}</p>
+            </div>
+            <div>
+              <p class="label">Почта</p>
+              <p>{{ profileForm.value.email }}</p>
+            </div>
+          </div>
+          <ng-template #editTpl>
+            <div class="cols">
+              <label>
+                Дата рождения
+                <input type="date" formControlName="birthDate" />
+              </label>
+              <label>
+                Телефон
+                <input type="tel" formControlName="phone" />
+              </label>
+              <label>
+                Email
+                <input type="email" formControlName="email" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--sm">Сохранить</button>
+          </ng-template>
+        </form>
+      </section>
+
+      <section class="panel">
+        <header class="panel__head">
+          <h2>История посещений</h2>
+        </header>
+        <div *ngFor="let group of history" class="history-group">
+          <h3>{{ group.month }}</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Дата и время</th>
+                <th>Тренировка</th>
+                <th>Тренер</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of group.rows; index as i">
+                <td>{{ i + 1 }}</td>
+                <td>{{ row.date }}</td>
+                <td>
+                  <span class="dot" [ngStyle]="{ 'background-color': row.color }"></span>
+                  {{ row.workout }}
+                </td>
+                <td>{{ row.trainer }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <a routerLink="/schedule" class="link-all">Посмотреть все</a>
+      </section>
+    </div>
+  </div>
+
+  <div class="text-center mt-2">
+    <a routerLink="/schedule" class="btn btn--ghost">Записаться на тренировку</a>
+  </div>
+</section>

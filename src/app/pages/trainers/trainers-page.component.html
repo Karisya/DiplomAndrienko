@@ -1,0 +1,45 @@
+<div class="page-head container">
+  <p class="breadcrumbs">Главная / Инструкторы</p>
+  <h1>Инструкторы</h1>
+  <p class="intro">
+    Команда FitLab — это практикующие тренеры с международными сертификатами. Ниже вы
+    можете ознакомиться со специализациями и опытом каждого специалиста.
+  </p>
+</div>
+
+<section class="container section">
+  <form class="search" (ngSubmit)="$event.preventDefault()">
+    <label class="sr-only" for="trainer-search">Поиск тренера</label>
+    <input
+      id="trainer-search"
+      type="text"
+      name="trainerSearch"
+      autocomplete="off"
+      placeholder="Имя или специализация"
+      [(ngModel)]="query"
+    />
+    <button type="submit" class="btn btn--primary btn--sm">Найти</button>
+  </form>
+
+  <div class="grid">
+    <article class="card" *ngFor="let trainer of filtered()">
+      <img [src]="trainer.avatar" [alt]="'Фото тренера ' + trainer.name" />
+      <div class="card__overlay">
+        <h2>{{ trainer.name }}</h2>
+        <p class="exp">{{ trainer.experience }}</p>
+        <div class="tags">
+          <span class="tag">{{ trainer.spec1 }}</span>
+          <span class="tag" *ngIf="trainer.spec2 && trainer.spec2.trim() !== ''">{{
+            trainer.spec2
+          }}</span>
+        </div>
+        <p class="bio">{{ trainer.bio }}</p>
+        <a routerLink="/schedule" class="btn btn--ghost btn--xs">Записаться</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="text-center mt-2">
+    <a routerLink="/schedule" class="btn btn--ghost">Посмотреть расписание</a>
+  </div>
+</section>

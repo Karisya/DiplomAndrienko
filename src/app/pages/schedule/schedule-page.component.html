@@ -1,0 +1,52 @@
+<div class="page-head container">
+  <p class="breadcrumbs">Главная / Расписание</p>
+  <h1>Расписание</h1>
+  <p class="intro">
+    Выберите направление и удобный слот. В таблице указаны тренеры и время занятий на
+    текущую неделю. Для записи используйте кнопку «Записаться» в ячейке.
+  </p>
+</div>
+
+<section class="container section">
+  <div class="filters" role="toolbar" aria-label="Фильтр по программам">
+    <button
+      type="button"
+      *ngFor="let f of filters"
+      [class.is-active]="activeType === f.type"
+      (click)="setFilter(f.type)"
+    >
+      <span class="dot" [ngStyle]="{ 'background-color': f.dot }"></span>
+      {{ f.label }}
+    </button>
+  </div>
+
+  <div class="week-nav" aria-label="Неделя расписания">
+    <button type="button" class="nav-btn" aria-label="Предыдущая неделя">&lt;</button>
+    <span>Март 2024 (16.03 - 22.03)</span>
+    <button type="button" class="nav-btn" aria-label="Следующая неделя">&gt;</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="schedule">
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col" *ngFor="let d of days">{{ d.date }} ({{ d.weekday }})</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of hours">
+          <th scope="row">{{ h }}:00</th>
+          <td *ngFor="let d of days">
+            <div class="session" *ngIf="cell(d, h) as s" [ngStyle]="{ 'background-color': s.color }">
+              <p class="session__title">{{ s.title }}</p>
+              <p class="session__trainer">{{ s.trainer }}</p>
+              <button type="button" class="session__btn">Записаться</button>
+              <p class="session__time">{{ s.start }}-{{ s.end }}</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
